@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Log in to your RehabConnect account to access your dashboard, centres, and job board." />
+  <title>Login – RehabConnect</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="RehabConnect Home">
+        <div class="nav-logo-icon" aria-hidden="true">♥</div>
+        Rehab<span>Connect</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navLinksWrap" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="navLinksWrap">
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="locator.html">Find a Centre</a></li>
+          <li><a href="skills.html">Jobs &amp; Skills</a></li>
+          <li><a href="login.html" class="active">Login</a></li>
+          <li><a href="register.html" class="nav-cta">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="auth-page">
+      <div class="auth-container" role="region" aria-label="Login form area">
+
+        <!-- Left panel -->
+        <div class="auth-panel" aria-hidden="true">
+          <h2>Welcome back.<br>Your recovery<br>journey continues.</h2>
+          <p>Log in to access your personalised dashboard, track your progress, and connect with your support network.</p>
+          <ul class="auth-perks">
+            <li>View nearby NACADA-verified centres</li>
+            <li>Manage your counselling sessions</li>
+            <li>Browse the Skills &amp; Jobs board</li>
+            <li>Connect with the peer community</li>
+          </ul>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="auth-form-panel">
+          <h3 id="login-heading">Sign In</h3>
+          <p class="auth-sub">Don't have an account? <a href="register.html">Create one free</a></p>
+
+          <!-- Accessibility note -->
+          <div class="accessibility-note" role="note" aria-label="Accessibility information">
+            ♿ This form is accessible via keyboard and screen reader. Use Tab to navigate between fields.
+          </div>
+
+          <div id="loginAlert" class="alert" style="display:none;" role="alert" aria-live="polite"></div>
+
+          <form id="loginForm" novalidate aria-labelledby="login-heading" method="post" action="assets/handler.php">
+            <input type="hidden" name="action" value="login" />
+
+            <div class="form-group">
+              <label for="email">
+                Email Address <span class="required" aria-label="required">*</span>
+              </label>
+              <input
+                type="email" id="email" name="email"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="emailError"
+              />
+              <div id="emailError" class="form-error" role="alert" aria-live="assertive"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">
+                Password <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="password-wrapper">
+                <input
+                  type="password" id="password" name="password"
+                  class="form-control"
+                  placeholder="Your password"
+                  autocomplete="current-password"
+                  required
+                  aria-required="true"
+                  aria-describedby="passwordError"
+                />
+                <button type="button" class="password-toggle" aria-label="Show password">👁️</button>
+              </div>
+              <div id="passwordError" class="form-error" role="alert" aria-live="assertive"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted);cursor:pointer;">
+                <input type="checkbox" name="remember" style="accent-color:var(--teal-dark);" aria-label="Remember me for 30 days" />
+                Remember me
+              </label>
+              <a href="#" style="font-size:0.85rem;color:var(--teal-dark);font-weight:600;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" aria-label="Sign in to your account">
+              Sign In →
+            </button>
+
+            <div class="divider" aria-hidden="true">or</div>
+
+            <a href="register.html" class="btn btn-outline btn-full" style="justify-content:center;">
+              Create a New Account
+            </a>
+
+          </form>
+
+          <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:20px;">
+            By signing in you agree to our <a href="#" style="color:var(--teal-dark);">Privacy Policy</a> and <a href="#" style="color:var(--teal-dark);">Terms of Service</a>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,0.08);">
+      <p style="font-size:0.82rem;">© 2026 RehabConnect by Ian Solomon</p>
+      <nav aria-label="Footer links">
+        <a href="index.html" style="font-size:0.82rem;margin-right:16px;">Home</a>
+        <a href="#" style="font-size:0.82rem;margin-right:16px;">Privacy</a>
+        <a href="#" style="font-size:0.82rem;">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

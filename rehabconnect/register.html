@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free RehabConnect account to access rehab centres, counselling, and the jobs board." />
+  <title>Register – RehabConnect</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="RehabConnect Home">
+        <div class="nav-logo-icon" aria-hidden="true">♥</div>
+        Rehab<span>Connect</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navLinksWrap" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="navLinksWrap">
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="locator.html">Find a Centre</a></li>
+          <li><a href="skills.html">Jobs &amp; Skills</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html" class="nav-cta active">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="auth-page" style="align-items:flex-start;padding-top:32px;padding-bottom:32px;">
+      <div class="auth-container" style="max-width:1060px;" role="region" aria-label="Registration form area">
+
+        <!-- Left panel -->
+        <div class="auth-panel" aria-hidden="true">
+          <h2>Join the RehabConnect Community</h2>
+          <p>Create your free account and take the first step toward recovery, support, or finding second-chance talent.</p>
+          <ul class="auth-perks">
+            <li>Access 50+ NACADA-verified centres</li>
+            <li>Book virtual counselling sessions</li>
+            <li>Post your CV to inclusive employers</li>
+            <li>Join peer support communities</li>
+            <li>Anonymous &amp; secure profile options</li>
+          </ul>
+          <div style="margin-top:28px;padding:16px;background:rgba(255,255,255,0.1);border-radius:10px;">
+            <p style="font-size:0.85rem;opacity:0.9;font-style:italic;">"Signing up took two minutes. The support I found changed my life." — Brian K.</p>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="auth-form-panel">
+          <h3 id="register-heading">Create Your Account</h3>
+          <p class="auth-sub">Already have an account? <a href="login.html">Sign in</a></p>
+
+          <div class="accessibility-note" role="note" aria-label="Accessibility information">
+            ♿ All fields marked with <strong>*</strong> are required. Use Tab to navigate. Screen reader compatible.
+          </div>
+
+          <div id="registerAlert" class="alert" style="display:none;" role="alert" aria-live="polite"></div>
+
+          <form id="registerForm" novalidate aria-labelledby="register-heading" method="post" action="assets/handler.php" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="register" />
+
+            <!-- Name row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span class="required" aria-label="required">*</span></label>
+                <input type="text" id="firstName" name="firstName"
+                  class="form-control" placeholder="e.g. Brian"
+                  autocomplete="given-name" required aria-required="true"
+                  aria-describedby="firstNameError" />
+                <div id="firstNameError" class="form-error" role="alert" aria-live="assertive"></div>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="required" aria-label="required">*</span></label>
+                <input type="text" id="lastName" name="lastName"
+                  class="form-control" placeholder="e.g. Kamau"
+                  autocomplete="family-name" required aria-required="true"
+                  aria-describedby="lastNameError" />
+                <div id="lastNameError" class="form-error" role="alert" aria-live="assertive"></div>
+              </div>
+            </div>
+
+            <!-- Email + Phone -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regEmail">Email Address <span class="required" aria-label="required">*</span></label>
+                <input type="email" id="regEmail" name="email"
+                  class="form-control" placeholder="you@example.com"
+                  autocomplete="email" required aria-required="true"
+                  aria-describedby="regEmailError" />
+                <div id="regEmailError" class="form-error" role="alert" aria-live="assertive"></div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required" aria-label="required">*</span></label>
+                <input type="tel" id="phone" name="phone"
+                  class="form-control" placeholder="+254 7XX XXX XXX"
+                  autocomplete="tel" required aria-required="true"
+                  aria-describedby="phoneError" />
+                <div id="phoneError" class="form-error" role="alert" aria-live="assertive"></div>
+              </div>
+            </div>
+
+            <!-- Role -->
+            <div class="form-group">
+              <label for="role">I am joining as <span class="required" aria-label="required">*</span></label>
+              <select id="role" name="role" class="form-control" required aria-required="true">
+                <option value="">— Select your role —</option>
+                <option value="member">Person in Recovery / Family Member</option>
+                <option value="employer">Employer / Investor</option>
+                <option value="counselor">Counsellor / Professional</option>
+              </select>
+            </div>
+
+            <!-- Password -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regPassword">Password <span class="required" aria-label="required">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="regPassword" name="password"
+                    class="form-control" placeholder="Min. 8 characters"
+                    autocomplete="new-password" required aria-required="true"
+                    aria-describedby="regPasswordError pwStrength" />
+                  <button type="button" class="password-toggle" aria-label="Show password">👁️</button>
+                </div>
+                <div id="regPasswordError" class="form-error" role="alert" aria-live="assertive"></div>
+                <!-- Strength meter -->
+                <div style="margin-top:6px;" id="pwStrength" aria-label="Password strength">
+                  <div style="height:4px;background:var(--border);border-radius:4px;overflow:hidden;">
+                    <div id="strengthMeter" style="height:100%;width:0;border-radius:4px;transition:all 0.3s;"></div>
+                  </div>
+                  <span id="strengthLabel" style="font-size:0.75rem;color:var(--text-muted);"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required" aria-label="required">*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="confirmPassword" name="confirmPassword"
+                    class="form-control" placeholder="Repeat password"
+                    autocomplete="new-password" required aria-required="true"
+                    aria-describedby="confirmPwError" />
+                  <button type="button" class="password-toggle" aria-label="Show confirm password">👁️</button>
+                </div>
+                <div id="confirmPwError" class="form-error" role="alert" aria-live="assertive"></div>
+              </div>
+            </div>
+
+            <!-- County -->
+            <div class="form-group">
+              <label for="county">County / Location</label>
+              <select id="county" name="county" class="form-control">
+                <option value="">— Select county (optional) —</option>
+                <option value="nairobi">Nairobi</option>
+                <option value="mombasa">Mombasa</option>
+                <option value="kisumu">Kisumu</option>
+                <option value="nakuru">Nakuru</option>
+                <option value="eldoret">Uasin Gishu / Eldoret</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Privacy preference -->
+            <div class="form-group">
+              <label for="privacy">Profile Privacy</label>
+              <select id="privacy" name="privacy" class="form-control" aria-describedby="privacyHint">
+                <option value="public">Public — visible to employers &amp; centres</option>
+                <option value="anonymous">Anonymous — no name shown publicly</option>
+                <option value="private">Private — only visible to me</option>
+              </select>
+              <p id="privacyHint" class="form-hint">You can change this at any time from your dashboard.</p>
+            </div>
+
+            <!-- Checkbox consent -->
+            <fieldset style="border:none;padding:0;margin-bottom:4px;">
+              <legend class="sr-only">Agreements</legend>
+              <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required aria-required="true" aria-describedby="termsError" />
+                <label for="terms">
+                  I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I understand my data is stored securely and will not be shared without consent. <span class="required" aria-label="required">*</span>
+                </label>
+              </div>
+              <div id="termsError" class="form-error" role="alert" aria-live="assertive"></div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter" />
+                <label for="newsletter">Send me recovery tips, success stories, and platform updates (optional).</label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:10px;" aria-label="Create your RehabConnect account">
+              Create My Account →
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,0.08);">
+      <p style="font-size:0.82rem;">© 2026 RehabConnect by Ian Solomon</p>
+      <nav aria-label="Footer links">
+        <a href="index.html" style="font-size:0.82rem;margin-right:16px;">Home</a>
+        <a href="#" style="font-size:0.82rem;margin-right:16px;">Privacy</a>
+        <a href="#" style="font-size:0.82rem;">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

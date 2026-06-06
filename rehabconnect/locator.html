@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find NACADA-accredited rehabilitation centres near you anywhere in Kenya using our interactive map." />
+  <title>Find a Centre – RehabConnect</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <!-- Leaflet CSS (free, open-source mapping) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    #map { width: 100%; height: 100%; min-height: 400px; }
+    .locator-body { height: calc(100vh - 70px - 220px); min-height: 480px; }
+    .center-card-dist { font-size: 0.75rem; color: var(--teal-dark); font-weight: 600; margin-top: 4px; }
+    .detail-panel {
+      display: none;
+      position: absolute; right: 16px; top: 16px; z-index: 999;
+      width: 280px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+    .detail-panel.open { display: block; }
+    .detail-close { float: right; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); }
+    .detail-panel h3 { font-family: var(--font-head); font-size: 1rem; color: var(--text-dark); margin-bottom: 4px; }
+    .detail-panel p  { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 10px; }
+    .detail-panel .btn { width: 100%; justify-content: center; margin-top: 4px; }
+    @media (max-width: 768px) {
+      .locator-body { grid-template-columns: 1fr; height: auto; }
+      .locator-sidebar { max-height: 320px; }
+      #map { min-height: 320px; }
+      .detail-panel { right: 8px; top: 8px; width: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="RehabConnect Home">
+        <div class="nav-logo-icon" aria-hidden="true">♥</div>
+        Rehab<span>Connect</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navLinksWrap" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div id="navLinksWrap">
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="locator.html" class="active">Find a Centre</a></li>
+          <li><a href="skills.html">Jobs &amp; Skills</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html" class="nav-cta">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Header -->
+    <div class="locator-header" role="banner">
+      <h1>Find a Rehab Centre Near You</h1>
+      <p>Search our directory of NACADA-accredited rehabilitation facilities across Kenya.</p>
+      <div class="search-bar-wrap" role="search" aria-label="Search rehab centres">
+        <label for="locationSearch" class="sr-only">Search by area or centre name</label>
+        <input type="text" id="locationSearch" class="form-control"
+          placeholder="Search by area, e.g. Westlands, Mombasa…"
+          aria-label="Search by area or centre name" />
+        <button class="btn btn-accent" id="searchBtn" aria-label="Search for rehab centres">
+          🔍 Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Map + Sidebar -->
+    <div class="locator-body">
+
+      <!-- Sidebar -->
+      <aside class="locator-sidebar" aria-label="Rehab centre list">
+        <!-- Filters -->
+        <div class="sidebar-filters" role="group" aria-label="Filter by type">
+          <button class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" data-filter="nacada" aria-pressed="false">NACADA Only</button>
+          <button class="filter-chip" data-filter="inpatient" aria-pressed="false">Inpatient</button>
+          <button class="filter-chip" data-filter="outpatient" aria-pressed="false">Outpatient</button>
+        </div>
+
+        <ul class="center-list" role="list" aria-label="List of rehab centres" id="centerList">
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="Mathare Hospital Rehab Unit" data-type="inpatient" data-nacada="true" aria-label="Mathare Hospital Rehab Unit - NACADA verified inpatient">
+            <div class="center-card-name">Mathare Hospital Rehab Unit</div>
+            <div class="center-card-addr">📍 Hospital Rd, Mathare, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-nacada">NACADA Verified</span>
+              <span class="badge badge-inpatient">Inpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 20 2712 191</div>
+          </li>
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="Chiromo Lane Medical Centre" data-type="outpatient" data-nacada="true" aria-label="Chiromo Lane Medical Centre - NACADA verified outpatient">
+            <div class="center-card-name">Chiromo Lane Medical Centre</div>
+            <div class="center-card-addr">📍 Chiromo Lane, Westlands, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-nacada">NACADA Verified</span>
+              <span class="badge badge-outpatient">Outpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 709 444 000</div>
+          </li>
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="Nairobi West Rehabilitation" data-type="inpatient" data-nacada="false" aria-label="Nairobi West Rehabilitation - inpatient">
+            <div class="center-card-name">Nairobi West Rehabilitation</div>
+            <div class="center-card-addr">📍 Nairobi West, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-inpatient">Inpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 722 000 000</div>
+          </li>
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="Mater Misericordiae Hospital" data-type="inpatient outpatient" data-nacada="true" aria-label="Mater Misericordiae Hospital - NACADA verified, inpatient and outpatient">
+            <div class="center-card-name">Mater Misericordiae Hospital</div>
+            <div class="center-card-addr">📍 Mater Rd, South B, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-nacada">NACADA Verified</span>
+              <span class="badge badge-inpatient">Inpatient</span>
+              <span class="badge badge-outpatient">Outpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 20 690 7000</div>
+          </li>
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="Pangani Recovery Centre" data-type="outpatient" data-nacada="true" aria-label="Pangani Recovery Centre - NACADA verified outpatient">
+            <div class="center-card-name">Pangani Recovery Centre</div>
+            <div class="center-card-addr">📍 Pangani, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-nacada">NACADA Verified</span>
+              <span class="badge badge-outpatient">Outpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 700 000 000</div>
+          </li>
+
+          <li class="center-card" role="listitem" tabindex="0" data-name="AMANI Counselling Centre" data-type="outpatient" data-nacada="true" aria-label="AMANI Counselling Centre - NACADA verified outpatient">
+            <div class="center-card-name">AMANI Counselling Centre</div>
+            <div class="center-card-addr">📍 Karen, Nairobi</div>
+            <div class="center-badges">
+              <span class="badge badge-nacada">NACADA Verified</span>
+              <span class="badge badge-outpatient">Outpatient</span>
+            </div>
+            <div class="center-card-dist">📞 +254 733 000 000</div>
+          </li>
+
+        </ul>
+      </aside>
+
+      <!-- Map -->
+      <div class="locator-map" role="region" aria-label="Map showing rehab centre locations">
+        <div id="map" aria-label="Interactive map of rehab centres in Nairobi"></div>
+        <!-- Detail popup (shown on card click) -->
+        <div class="detail-panel" id="detailPanel" role="dialog" aria-modal="false" aria-labelledby="detailName">
+          <button class="detail-close" id="detailClose" aria-label="Close centre details">✕</button>
+          <h3 id="detailName">Centre Name</h3>
+          <p id="detailAddr">Address</p>
+          <div id="detailBadges" class="center-badges" style="margin-bottom:12px;"></div>
+          <a href="tel:" id="detailPhone" class="btn btn-outline btn-sm">📞 Call Centre</a>
+          <a href="register.html" class="btn btn-primary btn-sm" style="margin-top:6px;width:100%;justify-content:center;">Book a Session</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Below map info -->
+    <section class="section-sm" style="background:var(--cream);">
+      <div class="container" style="text-align:center;">
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;">
+          ⚠️ <strong>Emergency?</strong> Call the NACADA helpline: <a href="tel:1192" style="color:var(--teal-dark);font-weight:700;">1192</a> (24/7, free)
+        </p>
+        <p style="font-size:0.82rem;color:var(--text-muted);">Map data © <a href="https://www.openstreetmap.org/copyright" style="color:var(--teal-dark);">OpenStreetMap</a> contributors. Centre listings are for informational purposes only.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,0.08);">
+      <p style="font-size:0.82rem;">© 2026 RehabConnect by Ian Solomon</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html" style="font-size:0.82rem;margin-right:16px;">Home</a>
+        <a href="skills.html" style="font-size:0.82rem;margin-right:16px;">Jobs Board</a>
+        <a href="register.html" style="font-size:0.82rem;">Register</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS (free, open-source) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN/WLs=" crossorigin=""></script>
+  <script src="assets/main.js"></script>
+  <script>
+    // Filter chips
+    const filterChips = document.querySelectorAll('.filter-chip');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+        chip.classList.add('active'); chip.setAttribute('aria-pressed','true');
+        const f = chip.dataset.filter;
+        document.querySelectorAll('.center-card').forEach(card => {
+          if (f === 'all') { card.style.display = ''; return; }
+          if (f === 'nacada') { card.style.display = card.dataset.nacada === 'true' ? '' : 'none'; return; }
+          card.style.display = card.dataset.type.includes(f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Search filter
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const q = document.getElementById('locationSearch').value.toLowerCase();
+      document.querySelectorAll('.center-card').forEach(card => {
+        const name = card.querySelector('.center-card-name').textContent.toLowerCase();
+        const addr = card.querySelector('.center-card-addr').textContent.toLowerCase();
+        card.style.display = (name.includes(q) || addr.includes(q)) ? '' : 'none';
+      });
+    });
+    document.getElementById('locationSearch').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+
+    // Detail panel
+    const detailPanel = document.getElementById('detailPanel');
+    const centerDetails = {
+      "Mathare Hospital Rehab Unit":    { addr:"Hospital Rd, Mathare, Nairobi", phone:"+254202712191", nacada:true, types:["Inpatient"] },
+      "Chiromo Lane Medical Centre":    { addr:"Chiromo Lane, Westlands, Nairobi", phone:"+254709444000", nacada:true, types:["Outpatient"] },
+      "Nairobi West Rehabilitation":    { addr:"Nairobi West, Nairobi", phone:"+254722000000", nacada:false, types:["Inpatient"] },
+      "Mater Misericordiae Hospital":   { addr:"Mater Rd, South B, Nairobi", phone:"+254206907000", nacada:true, types:["Inpatient","Outpatient"] },
+      "Pangani Recovery Centre":        { addr:"Pangani, Nairobi", phone:"+254700000000", nacada:true, types:["Outpatient"] },
+      "AMANI Counselling Centre":       { addr:"Karen, Nairobi", phone:"+254733000000", nacada:true, types:["Outpatient"] },
+    };
+    document.querySelectorAll('.center-card').forEach(card => {
+      card.addEventListener('click', () => openDetail(card.dataset.name));
+      card.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') openDetail(card.dataset.name); });
+    });
+    function openDetail(name) {
+      const d = centerDetails[name]; if(!d) return;
+      document.getElementById('detailName').textContent = name;
+      document.getElementById('detailAddr').textContent = '📍 ' + d.addr;
+      document.getElementById('detailPhone').href = 'tel:' + d.phone;
+      document.getElementById('detailPhone').textContent = '📞 ' + d.phone;
+      const badges = document.getElementById('detailBadges');
+      badges.innerHTML = (d.nacada ? '<span class="badge badge-nacada">NACADA Verified</span>' : '') +
+        d.types.map(t => `<span class="badge badge-${t.toLowerCase()}">${t}</span>`).join('');
+      detailPanel.classList.add('open');
+      detailPanel.setAttribute('aria-hidden','false');
+    }
+    document.getElementById('detailClose').addEventListener('click', () => {
+      detailPanel.classList.remove('open');
+      detailPanel.setAttribute('aria-hidden','true');
+    });
+  </script>
+</body>
+</html>
